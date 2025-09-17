@@ -293,7 +293,7 @@ export default function HomePage() {
 
 
   return (
-    <div className="flex h-screen bg-white">
+    <div className="flex h-screen bg-gray-900">
       {/* Left Sidebar - 20% */}
       <div className="w-1/5 flex-shrink-0">
         <LeftSidebar

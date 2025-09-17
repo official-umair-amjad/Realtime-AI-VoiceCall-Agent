@@ -8,20 +8,20 @@ interface LeftSidebarProps {
 
 export default function LeftSidebar({ activeScreen, setActiveScreen }: LeftSidebarProps) {
   return (
-    <div className="h-screen w-full bg-gray-50 border-r border-gray-200 flex flex-col">
-      <div className="p-6 border-b border-gray-200">
-        <h1 className="text-xl font-bold text-gray-900">🎙️ Voice Agent</h1>
-        <p className="text-sm text-gray-600 mt-1">AI-powered conversations</p>
+    <div className="h-screen w-full bg-gray-800 border-r border-gray-700 flex flex-col">
+      <div className="p-6 border-b border-gray-700">
+        <h1 className="text-xl font-bold text-gray-100">🎙️ Voice Agent</h1>
+        <p className="text-sm text-gray-400 mt-1">AI-powered conversations</p>
       </div>
       
       <nav className="flex-1 p-4">
         <div className="space-y-2">
           <button
             onClick={() => setActiveScreen('preview')}
-            className={`w-full text-left px-4 py-3 rounded-lg transition-colors ${
+            className={`w-full text-left px-4 py-3 rounded-lg transition-all duration-200 ${
               activeScreen === 'preview'
-                ? 'bg-blue-100 text-blue-700 border border-blue-200'
-                : 'text-gray-700 hover:bg-gray-100'
+                ? 'bg-blue-900/50 text-blue-300 border border-blue-700 shadow-lg shadow-blue-900/20'
+                : 'text-gray-300 hover:bg-gray-700 hover:text-gray-100'
             }`}
           >
             <div className="flex items-center space-x-3">
@@ -32,10 +32,10 @@ export default function LeftSidebar({ activeScreen, setActiveScreen }: LeftSideb
           
           <button
             onClick={() => setActiveScreen('settings')}
-            className={`w-full text-left px-4 py-3 rounded-lg transition-colors ${
+            className={`w-full text-left px-4 py-3 rounded-lg transition-all duration-200 ${
               activeScreen === 'settings'
-                ? 'bg-blue-100 text-blue-700 border border-blue-200'
-                : 'text-gray-700 hover:bg-gray-100'
+                ? 'bg-blue-900/50 text-blue-300 border border-blue-700 shadow-lg shadow-blue-900/20'
+                : 'text-gray-300 hover:bg-gray-700 hover:text-gray-100'
             }`}
           >
             <div className="flex items-center space-x-3">
@@ -47,7 +47,7 @@ export default function LeftSidebar({ activeScreen, setActiveScreen }: LeftSideb
           <button
             onClick={() => setActiveScreen('test')}
             disabled={true}
-            className="w-full text-left px-4 py-3 rounded-lg text-gray-400 cursor-not-allowed"
+            className="w-full text-left px-4 py-3 rounded-lg text-gray-500 cursor-not-allowed"
           >
             <div className="flex items-center space-x-3">
               <span>🧪</span>
