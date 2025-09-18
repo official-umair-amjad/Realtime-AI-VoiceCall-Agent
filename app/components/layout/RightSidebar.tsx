@@ -28,7 +28,7 @@ export default function RightSidebar({
 }: RightSidebarProps) {
   if (activeScreen !== 'preview') {
     return (
-      <div className="h-screen w-full bg-gray-800 border-l border-gray-700 flex items-center justify-center">
+      <div className="h-screen w-full bg-gray-800/60 backdrop-blur-xl border-l border-gray-700/50 flex items-center justify-center">
         <div className="text-center text-gray-400">
           <div className="text-2xl mb-2">🔧</div>
           <p className="text-sm">No tools available</p>
@@ -38,15 +38,15 @@ export default function RightSidebar({
   }
 
   return (
-    <div className="h-screen w-full bg-gray-800 border-l border-gray-700 flex flex-col">
-      <div className="p-4 border-b border-gray-700">
-        <h3 className="font-semibold text-gray-100">Controls</h3>
+    <div className="h-screen w-full bg-gray-800/60 backdrop-blur-xl border-l border-gray-700/50 flex flex-col">
+      <div className="p-4 border-b border-gray-700/50 bg-gradient-to-b from-gray-800/40 to-transparent">
+        <h3 className="font-semibold text-gray-100 drop-shadow-lg">Controls</h3>
         <p className="text-xs text-gray-400 mt-1">Voice settings & actions</p>
       </div>
       
       <div className="flex-1 p-4 space-y-4">
         {/* Voice Selection */}
-        <div className="bg-gray-900 p-4 rounded-lg border border-gray-600">
+        <div className="bg-white/5 backdrop-blur-md p-4 rounded-lg border border-white/10 shadow-lg">
           <label className="block text-sm font-medium text-gray-200 mb-2">
             🎵 Voice
           </label>
@@ -54,7 +54,7 @@ export default function RightSidebar({
             value={selectedVoice}
             onChange={(e) => setSelectedVoice(e.target.value as VoiceId)}
             disabled={connected || loading}
-            className="w-full px-3 py-2 text-sm bg-gray-800 border border-gray-600 text-gray-200 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent disabled:bg-gray-700 disabled:cursor-not-allowed disabled:text-gray-400"
+            className="w-full px-3 py-2 text-sm bg-black/20 backdrop-blur-sm border border-white/20 text-gray-200 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent disabled:bg-gray-700/50 disabled:cursor-not-allowed disabled:text-gray-400"
           >
             {AVAILABLE_VOICES.map(voice => (
               <option key={voice.id} value={voice.id} className="bg-gray-800 text-gray-200">
@@ -70,13 +70,13 @@ export default function RightSidebar({
         </div>
 
         {/* API Key Status */}
-        <div className="bg-gray-900 p-3 rounded-lg border border-gray-600">
+        <div className="bg-white/5 backdrop-blur-md p-3 rounded-lg border border-white/10 shadow-lg">
           <div className="flex items-center justify-between">
             <span className="text-sm font-medium text-gray-200">API Key</span>
-            <span className={`text-xs px-2 py-1 rounded-full border ${
+            <span className={`text-xs px-2 py-1 rounded-full border backdrop-blur-sm ${
               hasApiKey 
-                ? 'bg-emerald-900 text-emerald-300 border-emerald-700' 
-                : 'bg-red-900 text-red-300 border-red-700'
+                ? 'bg-emerald-500/20 text-emerald-300 border-emerald-400/30' 
+                : 'bg-red-500/20 text-red-300 border-red-400/30'
             }`}>
               {hasApiKey ? 'Set' : 'Missing'}
             </span>
@@ -119,7 +119,7 @@ export default function RightSidebar({
         </div>
 
         {/* Usage Instructions */}
-        <div className="bg-blue-900/30 p-4 rounded-lg border border-blue-700/50 mt-6">
+        <div className="bg-blue-500/10 backdrop-blur-md p-4 rounded-lg border border-blue-400/20 mt-6 shadow-lg">
           <h4 className="text-sm font-medium text-blue-300 mb-2">💡 How to use</h4>
           <p className="text-xs text-blue-200 leading-relaxed">
             Click "Start Call" and grant microphone permission. Speak naturally and the AI will respond with voice.
@@ -127,10 +127,10 @@ export default function RightSidebar({
         </div>
 
         {/* Connection Status */}
-        <div className={`p-3 rounded-lg border ${
+        <div className={`p-3 rounded-lg border backdrop-blur-md shadow-lg ${
           connected 
-            ? 'bg-emerald-900/30 border-emerald-700/50' 
-            : 'bg-gray-900/50 border-gray-600'
+            ? 'bg-emerald-500/10 border-emerald-400/20' 
+            : 'bg-white/5 border-white/10'
         }`}>
           <div className="flex items-center space-x-2">
             <div className={`w-2 h-2 rounded-full ${

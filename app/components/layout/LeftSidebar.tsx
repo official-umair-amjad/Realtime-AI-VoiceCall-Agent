@@ -8,9 +8,9 @@ interface LeftSidebarProps {
 
 export default function LeftSidebar({ activeScreen, setActiveScreen }: LeftSidebarProps) {
   return (
-    <div className="h-screen w-full bg-gray-800 border-r border-gray-700 flex flex-col">
-      <div className="p-6 border-b border-gray-700">
-        <h1 className="text-xl font-bold text-gray-100">🎙️ Voice Agent</h1>
+    <div className="h-screen w-full bg-gray-800/60 backdrop-blur-xl border-r border-gray-700/50 flex flex-col">
+      <div className="p-6 border-b border-gray-700/50 bg-gradient-to-b from-gray-800/40 to-transparent">
+        <h1 className="text-xl font-bold text-gray-100 drop-shadow-lg">🎙️ Voice Agent</h1>
         <p className="text-sm text-gray-400 mt-1">AI-powered conversations</p>
       </div>
       
@@ -18,10 +18,10 @@ export default function LeftSidebar({ activeScreen, setActiveScreen }: LeftSideb
         <div className="space-y-2">
           <button
             onClick={() => setActiveScreen('preview')}
-            className={`w-full text-left px-4 py-3 rounded-lg transition-all duration-200 ${
+            className={`w-full text-left px-4 py-3 rounded-lg transition-all duration-200 backdrop-blur-sm ${
               activeScreen === 'preview'
-                ? 'bg-blue-900/50 text-blue-300 border border-blue-700 shadow-lg shadow-blue-900/20'
-                : 'text-gray-300 hover:bg-gray-700 hover:text-gray-100'
+                ? 'bg-blue-500/20 text-blue-200 border border-blue-400/30 shadow-lg shadow-blue-500/20 backdrop-blur-md'
+                : 'text-gray-300 hover:bg-white/10 hover:text-gray-100 hover:backdrop-blur-sm'
             }`}
           >
             <div className="flex items-center space-x-3">
@@ -32,10 +32,10 @@ export default function LeftSidebar({ activeScreen, setActiveScreen }: LeftSideb
           
           <button
             onClick={() => setActiveScreen('settings')}
-            className={`w-full text-left px-4 py-3 rounded-lg transition-all duration-200 ${
+            className={`w-full text-left px-4 py-3 rounded-lg transition-all duration-200 backdrop-blur-sm ${
               activeScreen === 'settings'
-                ? 'bg-blue-900/50 text-blue-300 border border-blue-700 shadow-lg shadow-blue-900/20'
-                : 'text-gray-300 hover:bg-gray-700 hover:text-gray-100'
+                ? 'bg-blue-500/20 text-blue-200 border border-blue-400/30 shadow-lg shadow-blue-500/20 backdrop-blur-md'
+                : 'text-gray-300 hover:bg-white/10 hover:text-gray-100 hover:backdrop-blur-sm'
             }`}
           >
             <div className="flex items-center space-x-3">
@@ -47,7 +47,7 @@ export default function LeftSidebar({ activeScreen, setActiveScreen }: LeftSideb
           <button
             onClick={() => setActiveScreen('test')}
             disabled={true}
-            className="w-full text-left px-4 py-3 rounded-lg text-gray-500 cursor-not-allowed"
+            className="w-full text-left px-4 py-3 rounded-lg text-gray-500 cursor-not-allowed bg-gray-800/20 backdrop-blur-sm"
           >
             <div className="flex items-center space-x-3">
               <span>🧪</span>
