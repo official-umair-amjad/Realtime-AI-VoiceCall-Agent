@@ -33,9 +33,9 @@ export default function SettingsScreen({
   };
 
   return (
-    <div className="h-screen w-full flex flex-col bg-gray-900">
-      <div className="border-b border-gray-700 px-6 py-4">
-        <h2 className="text-lg font-semibold text-gray-100">Settings</h2>
+    <div className="h-screen w-full flex flex-col bg-transparent">
+      <div className="border-b border-gray-700/50 px-6 py-4 bg-gray-900/40 backdrop-blur-lg">
+        <h2 className="text-lg font-semibold text-gray-100 drop-shadow-lg">Settings</h2>
         <p className="text-sm text-gray-400 mt-1">Configure your AI voice agent</p>
       </div>
       
@@ -43,8 +43,8 @@ export default function SettingsScreen({
         <div className="max-w-full space-y-8">
           
           {/* OpenAI API Key Section */}
-          <div className="bg-gray-800 p-6 rounded-lg border border-gray-600">
-            <h3 className="font-semibold text-gray-100 mb-4">OpenAI API Key</h3>
+          <div className="bg-white/5 backdrop-blur-md p-6 rounded-lg border border-white/10 shadow-lg">
+            <h3 className="font-semibold text-gray-100 mb-4 drop-shadow-lg">OpenAI API Key</h3>
             <div className="space-y-4">
               <div>
                 <label className="block text-sm font-medium text-gray-200 mb-2">
@@ -56,7 +56,7 @@ export default function SettingsScreen({
                     value={openaiApiKey}
                     onChange={(e) => setOpenaiApiKey(e.target.value)}
                     placeholder="sk-..."
-                    className="w-[93%] px-3 py-2 bg-gray-700 border border-gray-600 text-gray-200 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent placeholder-gray-400"
+                    className="w-[93%] px-3 py-2 bg-black/20 backdrop-blur-sm border border-white/20 text-gray-200 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent placeholder-gray-400"
                   />
                   <button
                     type="button"
@@ -81,8 +81,8 @@ export default function SettingsScreen({
           </div>
 
           {/* Set Agent Section */}
-          <div className="bg-gray-800 p-6 rounded-lg border border-gray-600">
-            <h3 className="font-semibold text-gray-100 mb-4">Set Agent</h3>
+          <div className="bg-white/5 backdrop-blur-md p-6 rounded-lg border border-white/10 shadow-lg">
+            <h3 className="font-semibold text-gray-100 mb-4 drop-shadow-lg">Set Agent</h3>
             <div className="space-y-6">
               
               {/* Greeting Message */}
@@ -108,7 +108,7 @@ export default function SettingsScreen({
                       onChange={(e) => handleAgentSettingChange('greetingMessage', e.target.value)}
                       placeholder="Hello! How can I assist you today?"
                       rows={3}
-                      className="w-full px-3 py-2 border  bg-gray-700 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none"
+                      className="w-full px-3 py-2 border  bg-black/20 backdrop-blur-sm rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none"
                     />
                     <p className="text-xs text-gray-500">
                       The agent will speak this message as soon as the connection is established.
@@ -138,7 +138,7 @@ export default function SettingsScreen({
                     <select
                       value={agentSettings.languageRestriction}
                       onChange={(e) => handleAgentSettingChange('languageRestriction', e.target.value)}
-                      className="w-full px-3 py-2 border  bg-gray-700 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                      className="w-full px-3 py-2 border  bg-black/20 backdrop-blur-sm rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                     >
                       {AVAILABLE_LANGUAGES.map(lang => (
                         <option key={lang.id} value={lang.id}>
@@ -164,7 +164,7 @@ export default function SettingsScreen({
                     onChange={(e) => handleAgentSettingChange('systemPrompt', e.target.value)}
                     placeholder="You are a helpful voice assistant. Keep responses concise and conversational when speaking. Be friendly and helpful. Use a consistent, natural speaking voice throughout our conversation."
                     rows={6}
-                    className="w-full px-3 py-2 border bg-gray-700 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none"
+                    className="w-full px-3 py-2 border bg-black/20 backdrop-blur-sm rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none"
                   />
                   <p className="text-xs text-gray-500">
                     These instructions define how the agent behaves and responds. Be specific about the tone, style, and personality you want.

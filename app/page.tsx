@@ -10,6 +10,7 @@ import RightSidebar from "./components/layout/RightSidebar";
 import PreviewScreen from "./components/screens/PreviewScreen";
 import SettingsScreen from "./components/screens/SettingsScreen";
 import TestScreen from "./components/screens/TestScreen";
+import BackgroundElements from "./components/ui/BackgroundElements";
 
 // Import types and hooks
 import { VoiceId, ActiveScreen, EphemeralKeyResponse, AVAILABLE_VOICES } from "./types";
@@ -293,9 +294,12 @@ export default function HomePage() {
 
 
   return (
-    <div className="flex h-screen bg-gray-900">
+    <div className="flex h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-gray-900 relative">
+      {/* Background Elements */}
+      <BackgroundElements />
+      
       {/* Left Sidebar - 20% */}
-      <div className="w-1/5 flex-shrink-0">
+      <div className="w-1/5 flex-shrink-0 relative z-10">
         <LeftSidebar
           activeScreen={activeScreen}
           setActiveScreen={setActiveScreen}
@@ -303,12 +307,12 @@ export default function HomePage() {
       </div>
       
       {/* Center Content - 60% */}
-      <div className="w-3/5 flex-shrink-0">
+      <div className="w-3/5 flex-shrink-0 relative z-10">
         {renderCurrentScreen()}
       </div>
       
       {/* Right Sidebar - 20% */}
-      <div className="w-1/5 flex-shrink-0">
+      <div className="w-1/5 flex-shrink-0 relative z-10">
         <RightSidebar
           activeScreen={activeScreen}
           selectedVoice={selectedVoice}
